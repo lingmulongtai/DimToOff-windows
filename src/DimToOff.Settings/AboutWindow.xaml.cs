@@ -22,8 +22,8 @@ public sealed partial class AboutWindow : Window
     {
         InitializeComponent();
 
-        Title = "About DimToOff";
-        VersionText.Text = $"Version {GetVersionText()}";
+        Title = Loc.T("About DimToOff", "关于 DimToOff");
+        VersionText.Text = Loc.F("Version {0}", "版本 {0}", GetVersionText());
         ConfigureWindow();
     }
 
@@ -38,7 +38,7 @@ public sealed partial class AboutWindow : Window
             return buildMetadata < 0 ? informationalVersion : informationalVersion[..buildMetadata];
         }
 
-        return typeof(AboutWindow).Assembly.GetName().Version?.ToString(3) ?? "unknown";
+        return typeof(AboutWindow).Assembly.GetName().Version?.ToString(3) ?? Loc.T("unknown", "未知");
     }
 
     private void ConfigureWindow()
@@ -57,7 +57,7 @@ public sealed partial class AboutWindow : Window
         IntPtr windowHandle = WindowNative.GetWindowHandle(this);
         WindowId windowId = Win32Interop.GetWindowIdFromWindow(windowHandle);
         AppWindow appWindow = AppWindow.GetFromWindowId(windowId);
-        appWindow.Title = "About DimToOff";
+        appWindow.Title = Loc.T("About DimToOff", "关于 DimToOff");
         NativeWindow.ResizeForDips(windowHandle, appWindow, WindowWidthDips, WindowHeightDips);
 
         if (appWindow.Presenter is OverlappedPresenter presenter)

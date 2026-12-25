@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using DimToOff.Localization;
 using System.Net.Http.Headers;
 using System.Reflection;
 using System.Text.Json;
@@ -41,14 +42,19 @@ internal sealed class UpdateCheckService : IDisposable
             GitHubRelease? release = await JsonSerializer.DeserializeAsync<GitHubRelease>(stream, JsonOptions, cancellationToken);
             if (release is null || string.IsNullOrWhiteSpace(release.TagName))
             {
-                return UpdateCheckResult.Failed("GitHub returned an empty release response.");
+                return UpdateCheckResult.Failed(Loc.T(
+                    "GitHub returned an empty release response.",
+                    "GitHub 返回了空的发布信息。"));
             }
 
             Version? latestVersion = TryParseVersion(release.TagName);
             Version currentVersion = GetCurrentVersion();
             if (latestVersion is null)
             {
-                return UpdateCheckResult.Failed($"Could not parse release version '{release.TagName}'.");
+                return UpdateCheckResult.Failed(Loc.F(
+                    "Could not parse release version '{0}'.",
+                    "无法解析发布版本号 “{0}”。",
+                    release.TagName));
             }
 
             ReleaseAsset? installer = release.Assets

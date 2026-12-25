@@ -94,49 +94,49 @@
 
                 <StackPanel Spacing="5" Margin="0,0,0,4">
                     <TextBlock
-                        Text="About"
+                        x:Uid="About_Title"
                         FontSize="30"
                         FontWeight="SemiBold"
                         Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
                     <TextBlock
-                        Text="Screen blanking for laptops that keeps Windows awake."
+                        x:Uid="About_Subtitle"
                         Style="{StaticResource BodyTextStyle}" />
                     <TextBlock
                         x:Name="VersionText"
                         Style="{StaticResource BodyTextStyle}" />
                 </StackPanel>
 
-                <TextBlock Text="What it does" Style="{StaticResource SectionTitleStyle}" />
+                <TextBlock x:Uid="About_SectionWhat" Style="{StaticResource SectionTitleStyle}" />
 
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel Spacing="10">
                         <TextBlock
-                            Text="The screen goes off, the PC keeps running"
+                            x:Uid="About_FeatureTitle"
                             FontSize="17"
                             FontWeight="SemiBold"
                             Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
                         <TextBlock
-                            Text="Turn the brightness all the way down, or simply step away, and DimToOff blanks the screen. While it does that, Windows is held back from its own screen timeout and sleep, so downloads, playback and background jobs carry on. Your power plan is never edited: quitting DimToOff hands both settings straight back."
+                            x:Uid="About_FeatureBody"
                             Style="{StaticResource BodyTextStyle}" />
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="Display note" Style="{StaticResource SectionTitleStyle}" />
+                <TextBlock x:Uid="About_SectionDisplay" Style="{StaticResource SectionTitleStyle}" />
 
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel Spacing="10">
                         <TextBlock
-                            Text="Best on OLED and mini-LED"
+                            x:Uid="About_DisplayTitle"
                             FontSize="17"
                             FontWeight="SemiBold"
                             Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
                         <TextBlock
-                            Text="DimToOff is most useful on OLED displays and mini-LED displays with local dimming. On a typical LCD, the blackout overlay can hide the desktop, but the panel backlight may remain on."
+                            x:Uid="About_DisplayBody"
                             Style="{StaticResource BodyTextStyle}" />
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="Known limitations" Style="{StaticResource SectionTitleStyle}" />
+                <TextBlock x:Uid="About_SectionLimits" Style="{StaticResource SectionTitleStyle}" />
 
                 <Border Style="{StaticResource CardStyle}">
                     <StackPanel Spacing="10">
@@ -148,7 +148,7 @@
                             <FontIcon Glyph="&#xE946;" FontSize="15" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             <TextBlock
                                 Grid.Column="1"
-                                Text="Brightness detection depends on Windows WMI support for the built-in laptop display."
+                                x:Uid="About_Limit1"
                                 Style="{StaticResource BodyTextStyle}" />
                         </Grid>
 
@@ -160,7 +160,7 @@
                             <FontIcon Glyph="&#xE946;" FontSize="15" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             <TextBlock
                                 Grid.Column="1"
-                                Text="External monitors are not controlled by the MVP."
+                                x:Uid="About_Limit2"
                                 Style="{StaticResource BodyTextStyle}" />
                         </Grid>
 
@@ -172,7 +172,7 @@
                             <FontIcon Glyph="&#xE946;" FontSize="15" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             <TextBlock
                                 Grid.Column="1"
-                                Text="Monitor power request mode can behave differently by device. The default Blackout mode is recommended."
+                                x:Uid="About_Limit3"
                                 Style="{StaticResource BodyTextStyle}" />
                         </Grid>
 
@@ -184,17 +184,17 @@
                             <FontIcon Glyph="&#xE946;" FontSize="15" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                             <TextBlock
                                 Grid.Column="1"
-                                Text="Input hooks only detect that input happened. DimToOff does not save key content, mouse positions, telemetry, or input history."
+                                x:Uid="About_Limit4"
                                 Style="{StaticResource BodyTextStyle}" />
                         </Grid>
                     </StackPanel>
                 </Border>
 
-                <TextBlock Text="Privacy" Style="{StaticResource SectionTitleStyle}" />
+                <TextBlock x:Uid="About_SectionPrivacy" Style="{StaticResource SectionTitleStyle}" />
 
                 <Border Style="{StaticResource CardStyle}">
                     <TextBlock
-                        Text="Settings and logs stay on this PC. If update notifications are enabled, DimToOff checks GitHub Releases for a newer installer. It does not collect telemetry or require administrator privileges."
+                        x:Uid="About_PrivacyBody"
                         Style="{StaticResource BodyTextStyle}" />
                 </Border>
             </StackPanel>
@@ -220,7 +220,7 @@
 
                 <Button
                     Grid.Column="2"
-                    Content="Close"
+                    x:Uid="About_ButtonClose"
                     Click="CloseButton_Click" />
             </Grid>
         </Border>

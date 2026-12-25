@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Nav_General.Content" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Nav_ScreenOff.Content" xml:space="preserve">
+    <value>Screen off</value>
+  </data>
+  <data name="Nav_Away.Content" xml:space="preserve">
+    <value>Away</value>
+  </data>
+  <data name="Nav_Advanced.Content" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="General_Title.Text" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="General_Subtitle.Text" xml:space="preserve">
+    <value>DimToOff blanks the screen without sending the PC to sleep.</value>
+  </data>
+  <data name="Status_Title.Text" xml:space="preserve">
+    <value>DimToOff is on</value>
+  </data>
+  <data name="Group_StartupNotifications.Text" xml:space="preserve">
+    <value>Startup and notifications</value>
+  </data>
+  <data name="Row_StartWithWindows.Header" xml:space="preserve">
+    <value>Start with Windows</value>
+  </data>
+  <data name="Row_StartWithWindows.Description" xml:space="preserve">
+    <value>Runs DimToOff for the current Windows user at sign-in.</value>
+  </data>
+  <data name="Row_ErrorNotifications.Header" xml:space="preserve">
+    <value>Error notifications</value>
+  </data>
+  <data name="Row_ErrorNotifications.Description" xml:space="preserve">
+    <value>Show a tray notification when blanking or restoring fails.</value>
+  </data>
+  <data name="Row_UpdateNotifications.Header" xml:space="preserve">
+    <value>Update notifications</value>
+  </data>
+  <data name="Row_UpdateNotifications.Description" xml:space="preserve">
+    <value>Check GitHub Releases once a day and notify when a newer version is out.</value>
+  </data>
+  <data name="Button_CheckNow.Content" xml:space="preserve">
+    <value>Check now</value>
+  </data>
+  <data name="ScreenOff_Title.Text" xml:space="preserve">
+    <value>Screen off</value>
+  </data>
+  <data name="ScreenOff_Subtitle.Text" xml:space="preserve">
+    <value>How the screen goes dark, and what the brightness keys trigger.</value>
+  </data>
+  <data name="Row_BrightnessTrigger.Header" xml:space="preserve">
+    <value>Blank at minimum brightness</value>
+  </data>
+  <data name="Row_BrightnessTrigger.Description" xml:space="preserve">
+    <value>Turn brightness all the way down to blank the screen, the way a Mac does.</value>
+  </data>
+  <data name="Row_OffThreshold.Header" xml:space="preserve">
+    <value>Off threshold</value>
+  </data>
+  <data name="Row_OffThreshold.Description" xml:space="preserve">
+    <value>Brightness at or below this value starts blanking.</value>
+  </data>
+  <data name="Row_BlankingMethod.Header" xml:space="preserve">
+    <value>Blanking method</value>
+  </data>
+  <data name="Row_BlankingMethod.Description" xml:space="preserve">
+    <value>The overlay keeps Windows awake and unlocked. Monitor power asks Windows to cut the panel.</value>
+  </data>
+  <data name="Combo_BlackOverlay.Content" xml:space="preserve">
+    <value>Black overlay</value>
+  </data>
+  <data name="Combo_MonitorPower.Content" xml:space="preserve">
+    <value>Monitor power off</value>
+  </data>
+  <data name="Info_MonitorPower.Title" xml:space="preserve">
+    <value>Monitor power off behaves differently per laptop</value>
+  </data>
+  <data name="Info_MonitorPower.Message" xml:space="preserve">
+    <value>Some machines route the request into lock, sleep, or Modern Standby, and it can affect every connected display. The black overlay is the safe default.</value>
+  </data>
+  <data name="Row_FadeToBlack.Header" xml:space="preserve">
+    <value>Fade to black</value>
+  </data>
+  <data name="Row_FadeToBlack.Description" xml:space="preserve">
+    <value>Length of the fade into the black overlay.</value>
+  </data>
+  <data name="Group_ScreenSavers.Text" xml:space="preserve">
+    <value>Screen savers</value>
+  </data>
+  <data name="Row_ScreenSaverGuard.Header" xml:space="preserve">
+    <value>Keep screen savers off the black screen</value>
+  </data>
+  <data name="Row_ScreenSaverGuard.Description" xml:space="preserve">
+    <value>An OEM burn-in saver that starts behind DimToOff lights the panel back up. This puts the black screen back in front of it.</value>
+  </data>
+  <data name="Info_ScreenSaverGuard.Title" xml:space="preserve">
+    <value>Your OLED protection is left alone the rest of the time</value>
+  </data>
+  <data name="Info_ScreenSaverGuard.Message" xml:space="preserve">
+    <value>On OLED laptops the vendor saver is there for a reason. A screen that DimToOff has blanked is already the best case for the panel, so the saver is only held off then, and only while DimToOff runs.</value>
+  </data>
+  <data name="Row_ScreenSaverScope.Header" xml:space="preserve">
+    <value>Hold savers off</value>
+  </data>
+  <data name="Row_ScreenSaverScope.Description" xml:space="preserve">
+    <value>How much of the session the guard covers.</value>
+  </data>
+  <data name="Combo_ScopeBlanked.Content" xml:space="preserve">
+    <value>While the screen is black</value>
+  </data>
+  <data name="Combo_ScopeRunning.Content" xml:space="preserve">
+    <value>The whole time DimToOff runs</value>
+  </data>
+  <data name="Row_WindowsScreenSaver.Header" xml:space="preserve">
+    <value>Pause the Windows screen saver too</value>
+  </data>
+  <data name="Row_WindowsScreenSaver.Description" xml:space="preserve">
+    <value>Switches the Windows screen saver off while the guard is on and turns it back on afterwards.</value>
+  </data>
+  <data name="Away_Title.Text" xml:space="preserve">
+    <value>When you are away</value>
+  </data>
+  <data name="Away_Subtitle.Text" xml:space="preserve">
+    <value>DimToOff can take the screen timeout away from Windows and blank the screen itself.</value>
+  </data>
+  <data name="Row_IdleBlackout.Header" xml:space="preserve">
+    <value>Blank the screen when I am away</value>
+  </data>
+  <data name="Row_IdleBlackout.Description" xml:space="preserve">
+    <value>Windows stops turning the screen off and stops sleeping on its own. Downloads, playback and background work keep running.</value>
+  </data>
+  <data name="Info_IdleTakeover.Title" xml:space="preserve">
+    <value>Your Windows power plan is left alone</value>
+  </data>
+  <data name="Info_IdleTakeover.Message" xml:space="preserve">
+    <value>DimToOff holds the screen timeout and sleep off only while it runs. Quitting the app hands both back to Windows immediately.</value>
+  </data>
+  <data name="Row_PluggedIn.Header" xml:space="preserve">
+    <value>Plugged in</value>
+  </data>
+  <data name="Row_PluggedIn.Description" xml:space="preserve">
+    <value>Idle time before the screen goes black on AC power.</value>
+  </data>
+  <data name="Row_OnBattery.Header" xml:space="preserve">
+    <value>On battery</value>
+  </data>
+  <data name="Row_OnBattery.Description" xml:space="preserve">
+    <value>Idle time before the screen goes black on battery power.</value>
+  </data>
+  <data name="Group_StandDown.Text" xml:space="preserve">
+    <value>Stand down when</value>
+  </data>
+  <data name="Row_FullscreenApp.Header" xml:space="preserve">
+    <value>A fullscreen app is open</value>
+  </data>
+  <data name="Row_FullscreenApp.Description" xml:space="preserve">
+    <value>Games, presentations and fullscreen video keep the screen on.</value>
+  </data>
+  <data name="Row_AppRequests.Header" xml:space="preserve">
+    <value>Another app asks to keep the screen on</value>
+  </data>
+  <data name="Row_AppRequests.Description" xml:space="preserve">
+    <value>Media players and meeting apps that request display time are honored.</value>
+  </data>
+  <data name="Row_ExternalMonitor.Header" xml:space="preserve">
+    <value>An external monitor is connected</value>
+  </data>
+  <data name="Row_ExternalMonitor.Description" xml:space="preserve">
+    <value>Leaves the Windows screen timeout alone while docked.</value>
+  </data>
+  <data name="Advanced_Title.Text" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="Advanced_Subtitle.Text" xml:space="preserve">
+    <value>Restore behavior and the timings that keep blanking from misfiring.</value>
+  </data>
+  <data name="Group_Brightness.Text" xml:space="preserve">
+    <value>Brightness</value>
+  </data>
+  <data name="Row_PreserveBrightness.Header" xml:space="preserve">
+    <value>Preserve brightness</value>
+  </data>
+  <data name="Row_PreserveBrightness.Description" xml:space="preserve">
+    <value>Put brightness back when Windows or an OEM utility changes it after a power mode switch.</value>
+  </data>
+  <data name="Row_MinimumRestore.Header" xml:space="preserve">
+    <value>Minimum restore brightness</value>
+  </data>
+  <data name="Row_MinimumRestore.Description" xml:space="preserve">
+    <value>Waking never restores a level below this.</value>
+  </data>
+  <data name="Row_DefaultRestore.Header" xml:space="preserve">
+    <value>Default restore brightness</value>
+  </data>
+  <data name="Row_DefaultRestore.Description" xml:space="preserve">
+    <value>Used until DimToOff has learned a stable brightness.</value>
+  </data>
+  <data name="Group_Timing.Text" xml:space="preserve">
+    <value>Timing</value>
+  </data>
+  <data name="Row_Debounce.Header" xml:space="preserve">
+    <value>Debounce</value>
+  </data>
+  <data name="Row_Debounce.Description" xml:space="preserve">
+    <value>Wait after the brightness reaches the threshold before blanking.</value>
+  </data>
+  <data name="Row_Cooldown.Header" xml:space="preserve">
+    <value>Cooldown</value>
+  </data>
+  <data name="Row_Cooldown.Description" xml:space="preserve">
+    <value>Blocks an immediate second blanking right after waking.</value>
+  </data>
+  <data name="Row_IgnoreInput.Header" xml:space="preserve">
+    <value>Ignore input after blanking</value>
+  </data>
+  <data name="Row_IgnoreInput.Description" xml:space="preserve">
+    <value>Filters touchpad and mouse noise in the moment after the screen goes black.</value>
+  </data>
+  <data name="Row_BrightnessSaveDelay.Header" xml:space="preserve">
+    <value>Brightness save delay</value>
+  </data>
+  <data name="Row_BrightnessSaveDelay.Description" xml:space="preserve">
+    <value>How long a brightness level has to hold still before it is remembered.</value>
+  </data>
+  <data name="Group_SettingsFile.Text" xml:space="preserve">
+    <value>Settings file</value>
+  </data>
+  <data name="Row_StartOver.Header" xml:space="preserve">
+    <value>Start over</value>
+  </data>
+  <data name="Row_StartOver.Description" xml:space="preserve">
+    <value>Puts every setting on this page back to its default value.</value>
+  </data>
+  <data name="Button_ResetDefaults.Content" xml:space="preserve">
+    <value>Reset to defaults</value>
+  </data>
+  <data name="Button_Logs_Text.Text" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="SaveStatus_Text.Text" xml:space="preserve">
+    <value>Saved</value>
+  </data>
+  <data name="Button_Close.Content" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Menu_Enabled.Text" xml:space="preserve">
+    <value>DimToOff enabled</value>
+  </data>
+  <data name="Menu_IdleBlackout.Text" xml:space="preserve">
+    <value>Blank when I am away</value>
+  </data>
+  <data name="Menu_BlankAfter.Text" xml:space="preserve">
+    <value>Blank after</value>
+  </data>
+  <data name="TimeoutPage_Title.Text" xml:space="preserve">
+    <value>Blank after</value>
+  </data>
+  <data name="Menu_BlankNow.Text" xml:space="preserve">
+    <value>Blank screen now</value>
+  </data>
+  <data name="Menu_RestoreBrightness.Text" xml:space="preserve">
+    <value>Restore brightness</value>
+  </data>
+  <data name="Menu_Settings.Text" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Menu_OpenAtBoot.Text" xml:space="preserve">
+    <value>Open at boot</value>
+  </data>
+  <data name="Menu_About.Text" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Menu_Exit.Text" xml:space="preserve">
+    <value>Exit DimToOff</value>
+  </data>
+  <data name="About_Title.Text" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="About_Subtitle.Text" xml:space="preserve">
+    <value>Screen blanking for laptops that keeps Windows awake.</value>
+  </data>
+  <data name="About_SectionWhat.Text" xml:space="preserve">
+    <value>What it does</value>
+  </data>
+  <data name="About_FeatureTitle.Text" xml:space="preserve">
+    <value>The screen goes off, the PC keeps running</value>
+  </data>
+  <data name="About_FeatureBody.Text" xml:space="preserve">
+    <value>Turn the brightness all the way down, or simply step away, and DimToOff blanks the screen. While it does that, Windows is held back from its own screen timeout and sleep, so downloads, playback and background jobs carry on. Your power plan is never edited: quitting DimToOff hands both settings straight back.</value>
+  </data>
+  <data name="About_SectionDisplay.Text" xml:space="preserve">
+    <value>Display note</value>
+  </data>
+  <data name="About_DisplayTitle.Text" xml:space="preserve">
+    <value>Best on OLED and mini-LED</value>
+  </data>
+  <data name="About_DisplayBody.Text" xml:space="preserve">
+    <value>DimToOff is most useful on OLED displays and mini-LED displays with local dimming. On a typical LCD, the blackout overlay can hide the desktop, but the panel backlight may remain on.</value>
+  </data>
+  <data name="About_SectionLimits.Text" xml:space="preserve">
+    <value>Known limitations</value>
+  </data>
+  <data name="About_Limit1.Text" xml:space="preserve">
+    <value>Brightness detection depends on Windows WMI support for the built-in laptop display.</value>
+  </data>
+  <data name="About_Limit2.Text" xml:space="preserve">
+    <value>External monitors are not controlled by the MVP.</value>
+  </data>
+  <data name="About_Limit3.Text" xml:space="preserve">
+    <value>Monitor power request mode can behave differently by device. The default Blackout mode is recommended.</value>
+  </data>
+  <data name="About_Limit4.Text" xml:space="preserve">
+    <value>Input hooks only detect that input happened. DimToOff does not save key content, mouse positions, telemetry, or input history.</value>
+  </data>
+  <data name="About_SectionPrivacy.Text" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="About_PrivacyBody.Text" xml:space="preserve">
+    <value>Settings and logs stay on this PC. If update notifications are enabled, DimToOff checks GitHub Releases for a newer installer. It does not collect telemetry or require administrator privileges.</value>
+  </data>
+  <data name="About_ButtonClose.Content" xml:space="preserve">
+    <value>Close</value>
+  </data>
+</root>
