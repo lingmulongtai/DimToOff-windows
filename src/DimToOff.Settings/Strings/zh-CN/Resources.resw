@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Nav_General.Content" xml:space="preserve">
+    <value>常规</value>
+  </data>
+  <data name="Nav_ScreenOff.Content" xml:space="preserve">
+    <value>黑屏</value>
+  </data>
+  <data name="Nav_Away.Content" xml:space="preserve">
+    <value>离开</value>
+  </data>
+  <data name="Nav_Advanced.Content" xml:space="preserve">
+    <value>高级</value>
+  </data>
+  <data name="General_Title.Text" xml:space="preserve">
+    <value>常规</value>
+  </data>
+  <data name="General_Subtitle.Text" xml:space="preserve">
+    <value>DimToOff 让屏幕黑屏，同时不让电脑进入睡眠。</value>
+  </data>
+  <data name="Status_Title.Text" xml:space="preserve">
+    <value>DimToOff 已启用</value>
+  </data>
+  <data name="Group_StartupNotifications.Text" xml:space="preserve">
+    <value>启动与通知</value>
+  </data>
+  <data name="Row_StartWithWindows.Header" xml:space="preserve">
+    <value>开机自动启动</value>
+  </data>
+  <data name="Row_StartWithWindows.Description" xml:space="preserve">
+    <value>登录 Windows 时为当前用户自动启动 DimToOff。</value>
+  </data>
+  <data name="Row_ErrorNotifications.Header" xml:space="preserve">
+    <value>错误通知</value>
+  </data>
+  <data name="Row_ErrorNotifications.Description" xml:space="preserve">
+    <value>黑屏或恢复失败时显示托盘通知。</value>
+  </data>
+  <data name="Row_UpdateNotifications.Header" xml:space="preserve">
+    <value>更新通知</value>
+  </data>
+  <data name="Row_UpdateNotifications.Description" xml:space="preserve">
+    <value>每天检查一次 GitHub Releases，有更新版本时通知你。</value>
+  </data>
+  <data name="Button_CheckNow.Content" xml:space="preserve">
+    <value>立即检查</value>
+  </data>
+  <data name="ScreenOff_Title.Text" xml:space="preserve">
+    <value>黑屏</value>
+  </data>
+  <data name="ScreenOff_Subtitle.Text" xml:space="preserve">
+    <value>屏幕如何变黑，以及亮度调节会触发什么。</value>
+  </data>
+  <data name="Row_BrightnessTrigger.Header" xml:space="preserve">
+    <value>亮度最低时自动黑屏</value>
+  </data>
+  <data name="Row_BrightnessTrigger.Description" xml:space="preserve">
+    <value>把亮度一直调到底即可让屏幕黑屏，效果类似 Mac。</value>
+  </data>
+  <data name="Row_OffThreshold.Header" xml:space="preserve">
+    <value>触发阈值</value>
+  </data>
+  <data name="Row_OffThreshold.Description" xml:space="preserve">
+    <value>亮度达到或低于此值时开始黑屏。</value>
+  </data>
+  <data name="Row_BlankingMethod.Header" xml:space="preserve">
+    <value>黑屏方式</value>
+  </data>
+  <data name="Row_BlankingMethod.Description" xml:space="preserve">
+    <value>“黑色遮罩”会让 Windows 保持唤醒且不锁屏；“关闭显示器电源”则请求 Windows 关掉屏幕。</value>
+  </data>
+  <data name="Combo_BlackOverlay.Content" xml:space="preserve">
+    <value>黑色遮罩（推荐）</value>
+  </data>
+  <data name="Combo_MonitorPower.Content" xml:space="preserve">
+    <value>关闭显示器电源</value>
+  </data>
+  <data name="Info_MonitorPower.Title" xml:space="preserve">
+    <value>“关闭显示器电源”在不同笔记本上表现不同</value>
+  </data>
+  <data name="Info_MonitorPower.Message" xml:space="preserve">
+    <value>部分机型会把该请求变成锁屏、睡眠或现代待机，还可能影响所有已连接的显示器。默认使用“黑色遮罩”更安全。</value>
+  </data>
+  <data name="Row_FadeToBlack.Header" xml:space="preserve">
+    <value>渐黑时长</value>
+  </data>
+  <data name="Row_FadeToBlack.Description" xml:space="preserve">
+    <value>淡入黑色遮罩的时长（毫秒）。</value>
+  </data>
+  <data name="Group_ScreenSavers.Text" xml:space="preserve">
+    <value>屏保与烧屏保护</value>
+  </data>
+  <data name="Row_ScreenSaverGuard.Header" xml:space="preserve">
+    <value>防止屏保和烧屏保护盖住黑屏</value>
+  </data>
+  <data name="Row_ScreenSaverGuard.Description" xml:space="preserve">
+    <value>厂商自带的烧屏保护程序如果出现在 DimToOff 后面，会让屏幕重新变亮。开启后，DimToOff 会把黑屏重新盖回最前面。</value>
+  </data>
+  <data name="Info_ScreenSaverGuard.Title" xml:space="preserve">
+    <value>其余时间仍保留你的 OLED 保护</value>
+  </data>
+  <data name="Info_ScreenSaverGuard.Message" xml:space="preserve">
+    <value>OLED 笔记本上厂商的烧屏保护是有必要的。被 DimToOff 黑屏时已经是面板最理想的状态，所以只在这段时间内暂时压制保护程序，而且仅在 DimToOff 运行期间生效。</value>
+  </data>
+  <data name="Row_ScreenSaverScope.Header" xml:space="preserve">
+    <value>压制保护程序的时机</value>
+  </data>
+  <data name="Row_ScreenSaverScope.Description" xml:space="preserve">
+    <value>屏保防护在什么范围内生效。</value>
+  </data>
+  <data name="Combo_ScopeBlanked.Content" xml:space="preserve">
+    <value>仅屏幕黑屏期间</value>
+  </data>
+  <data name="Combo_ScopeRunning.Content" xml:space="preserve">
+    <value>DimToOff 运行的整个期间</value>
+  </data>
+  <data name="Row_WindowsScreenSaver.Header" xml:space="preserve">
+    <value>同时暂停 Windows 屏幕保护程序</value>
+  </data>
+  <data name="Row_WindowsScreenSaver.Description" xml:space="preserve">
+    <value>屏保防护开启时关闭 Windows 屏保，结束后再恢复原设置。</value>
+  </data>
+  <data name="Away_Title.Text" xml:space="preserve">
+    <value>离开时</value>
+  </data>
+  <data name="Away_Subtitle.Text" xml:space="preserve">
+    <value>DimToOff 可以接管 Windows 的息屏超时，由自己来让屏幕黑屏。</value>
+  </data>
+  <data name="Row_IdleBlackout.Header" xml:space="preserve">
+    <value>离开时自动黑屏</value>
+  </data>
+  <data name="Row_IdleBlackout.Description" xml:space="preserve">
+    <value>Windows 不再自行熄灭屏幕或进入睡眠，下载、播放和后台任务会继续运行。</value>
+  </data>
+  <data name="Info_IdleTakeover.Title" xml:space="preserve">
+    <value>不会改动你的 Windows 电源计划</value>
+  </data>
+  <data name="Info_IdleTakeover.Message" xml:space="preserve">
+    <value>DimToOff 仅在自己运行期间暂时阻止息屏和睡眠；退出程序后，这两项控制会立即交还给 Windows。</value>
+  </data>
+  <data name="Row_PluggedIn.Header" xml:space="preserve">
+    <value>接通电源时</value>
+  </data>
+  <data name="Row_PluggedIn.Description" xml:space="preserve">
+    <value>接通电源时，无操作多久后自动黑屏。</value>
+  </data>
+  <data name="Row_OnBattery.Header" xml:space="preserve">
+    <value>使用电池时</value>
+  </data>
+  <data name="Row_OnBattery.Description" xml:space="preserve">
+    <value>使用电池时，无操作多久后自动黑屏。</value>
+  </data>
+  <data name="Group_StandDown.Text" xml:space="preserve">
+    <value>以下情况暂不自动黑屏</value>
+  </data>
+  <data name="Row_FullscreenApp.Header" xml:space="preserve">
+    <value>有全屏应用正在运行</value>
+  </data>
+  <data name="Row_FullscreenApp.Description" xml:space="preserve">
+    <value>游戏、演示文稿和全屏视频期间保持屏幕常亮。</value>
+  </data>
+  <data name="Row_AppRequests.Header" xml:space="preserve">
+    <value>其他应用请求保持屏幕常亮</value>
+  </data>
+  <data name="Row_AppRequests.Description" xml:space="preserve">
+    <value>尊重媒体播放器、会议软件等请求屏幕常亮的情况。</value>
+  </data>
+  <data name="Row_ExternalMonitor.Header" xml:space="preserve">
+    <value>已连接外接显示器</value>
+  </data>
+  <data name="Row_ExternalMonitor.Description" xml:space="preserve">
+    <value>连接外接显示器时，不改动 Windows 的息屏超时。</value>
+  </data>
+  <data name="Advanced_Title.Text" xml:space="preserve">
+    <value>高级</value>
+  </data>
+  <data name="Advanced_Subtitle.Text" xml:space="preserve">
+    <value>恢复亮度的行为，以及避免黑屏误触发的时序设置。</value>
+  </data>
+  <data name="Group_Brightness.Text" xml:space="preserve">
+    <value>亮度</value>
+  </data>
+  <data name="Row_PreserveBrightness.Header" xml:space="preserve">
+    <value>保持亮度</value>
+  </data>
+  <data name="Row_PreserveBrightness.Description" xml:space="preserve">
+    <value>当 Windows 或厂商工具在电源模式切换后改动亮度时，恢复原来的亮度。</value>
+  </data>
+  <data name="Row_MinimumRestore.Header" xml:space="preserve">
+    <value>最低恢复亮度</value>
+  </data>
+  <data name="Row_MinimumRestore.Description" xml:space="preserve">
+    <value>唤醒时恢复的亮度不会低于此值。</value>
+  </data>
+  <data name="Row_DefaultRestore.Header" xml:space="preserve">
+    <value>默认恢复亮度</value>
+  </data>
+  <data name="Row_DefaultRestore.Description" xml:space="preserve">
+    <value>在 DimToOff 记录到稳定亮度之前使用。</value>
+  </data>
+  <data name="Group_Timing.Text" xml:space="preserve">
+    <value>时序</value>
+  </data>
+  <data name="Row_Debounce.Header" xml:space="preserve">
+    <value>触发延迟</value>
+  </data>
+  <data name="Row_Debounce.Description" xml:space="preserve">
+    <value>亮度降到阈值后，等待多久再黑屏（毫秒）。</value>
+  </data>
+  <data name="Row_Cooldown.Header" xml:space="preserve">
+    <value>冷却时间</value>
+  </data>
+  <data name="Row_Cooldown.Description" xml:space="preserve">
+    <value>唤醒后，在这段时间内不会立即再次黑屏（毫秒）。</value>
+  </data>
+  <data name="Row_IgnoreInput.Header" xml:space="preserve">
+    <value>黑屏后忽略输入</value>
+  </data>
+  <data name="Row_IgnoreInput.Description" xml:space="preserve">
+    <value>过滤屏幕刚变黑时触控板或鼠标产生的轻微抖动（毫秒）。</value>
+  </data>
+  <data name="Row_BrightnessSaveDelay.Header" xml:space="preserve">
+    <value>亮度记忆延迟</value>
+  </data>
+  <data name="Row_BrightnessSaveDelay.Description" xml:space="preserve">
+    <value>亮度稳定保持多久后，才把它记忆为可恢复亮度（毫秒）。</value>
+  </data>
+  <data name="Group_SettingsFile.Text" xml:space="preserve">
+    <value>设置文件</value>
+  </data>
+  <data name="Row_StartOver.Header" xml:space="preserve">
+    <value>恢复默认</value>
+  </data>
+  <data name="Row_StartOver.Description" xml:space="preserve">
+    <value>把本页所有设置恢复为默认值。</value>
+  </data>
+  <data name="Button_ResetDefaults.Content" xml:space="preserve">
+    <value>恢复默认设置</value>
+  </data>
+  <data name="Button_Logs_Text.Text" xml:space="preserve">
+    <value>日志</value>
+  </data>
+  <data name="SaveStatus_Text.Text" xml:space="preserve">
+    <value>已保存</value>
+  </data>
+  <data name="Button_Close.Content" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Menu_Enabled.Text" xml:space="preserve">
+    <value>启用 DimToOff</value>
+  </data>
+  <data name="Menu_IdleBlackout.Text" xml:space="preserve">
+    <value>离开时自动黑屏</value>
+  </data>
+  <data name="Menu_BlankAfter.Text" xml:space="preserve">
+    <value>闲置后黑屏</value>
+  </data>
+  <data name="TimeoutPage_Title.Text" xml:space="preserve">
+    <value>闲置后黑屏</value>
+  </data>
+  <data name="Menu_BlankNow.Text" xml:space="preserve">
+    <value>立即黑屏</value>
+  </data>
+  <data name="Menu_RestoreBrightness.Text" xml:space="preserve">
+    <value>恢复亮度</value>
+  </data>
+  <data name="Menu_Settings.Text" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Menu_OpenAtBoot.Text" xml:space="preserve">
+    <value>开机自动启动</value>
+  </data>
+  <data name="Menu_About.Text" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="Menu_Exit.Text" xml:space="preserve">
+    <value>退出 DimToOff</value>
+  </data>
+  <data name="About_Title.Text" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="About_Subtitle.Text" xml:space="preserve">
+    <value>让笔记本黑屏的同时保持 Windows 唤醒。</value>
+  </data>
+  <data name="About_SectionWhat.Text" xml:space="preserve">
+    <value>功能简介</value>
+  </data>
+  <data name="About_FeatureTitle.Text" xml:space="preserve">
+    <value>屏幕黑屏，电脑继续运行</value>
+  </data>
+  <data name="About_FeatureBody.Text" xml:space="preserve">
+    <value>把亮度一直调到底，或直接离开一会儿，DimToOff 就会让屏幕黑屏。在此期间，DimToOff 会阻止 Windows 自行息屏和睡眠，因此下载、播放和后台任务都能继续运行。它不会修改你的电源计划：退出 DimToOff 后，这两项控制会立即交还给 Windows。</value>
+  </data>
+  <data name="About_SectionDisplay.Text" xml:space="preserve">
+    <value>屏幕说明</value>
+  </data>
+  <data name="About_DisplayTitle.Text" xml:space="preserve">
+    <value>最适合 OLED 与 Mini-LED 屏幕</value>
+  </data>
+  <data name="About_DisplayBody.Text" xml:space="preserve">
+    <value>DimToOff 在 OLED 屏幕和支持局部分区的 Mini-LED 屏幕上效果最好。在普通 LCD 屏幕上，黑色遮罩可以遮住桌面，但屏幕背光可能仍然亮着。</value>
+  </data>
+  <data name="About_SectionLimits.Text" xml:space="preserve">
+    <value>已知限制</value>
+  </data>
+  <data name="About_Limit1.Text" xml:space="preserve">
+    <value>亮度检测依赖 Windows 为笔记本内置屏幕提供的 WMI 支持。</value>
+  </data>
+  <data name="About_Limit2.Text" xml:space="preserve">
+    <value>当前版本（MVP）不控制外接显示器。</value>
+  </data>
+  <data name="About_Limit3.Text" xml:space="preserve">
+    <value>“关闭显示器电源”模式在不同设备上的行为可能不同，建议使用默认的“黑色遮罩”模式。</value>
+  </data>
+  <data name="About_Limit4.Text" xml:space="preserve">
+    <value>输入钩子只检测是否发生了输入。DimToOff 不会保存按键内容、鼠标位置、遥测数据或输入历史。</value>
+  </data>
+  <data name="About_SectionPrivacy.Text" xml:space="preserve">
+    <value>隐私</value>
+  </data>
+  <data name="About_PrivacyBody.Text" xml:space="preserve">
+    <value>设置和日志只保存在本机。如果启用了更新通知，DimToOff 会访问 GitHub Releases 检查是否有新安装程序。它不收集遥测数据，也不需要管理员权限。</value>
+  </data>
+  <data name="About_ButtonClose.Content" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+</root>

@@ -99,22 +99,22 @@
             IsPaneToggleButtonVisible="False"
             SelectionChanged="SectionNav_SelectionChanged">
             <NavigationView.MenuItems>
-                <NavigationViewItem Content="General" Tag="General" IsSelected="True">
+                <NavigationViewItem x:Uid="Nav_General" Tag="General" IsSelected="True">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE713;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Screen off" Tag="ScreenOff">
+                <NavigationViewItem x:Uid="Nav_ScreenOff" Tag="ScreenOff">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE706;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Away" Tag="Away">
+                <NavigationViewItem x:Uid="Nav_Away" Tag="Away">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE916;" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
-                <NavigationViewItem Content="Advanced" Tag="Advanced">
+                <NavigationViewItem x:Uid="Nav_Advanced" Tag="Advanced">
                     <NavigationViewItem.Icon>
                         <FontIcon Glyph="&#xE90F;" />
                     </NavigationViewItem.Icon>
@@ -127,9 +127,9 @@
                 VerticalScrollBarVisibility="Auto">
                 <Grid Padding="8,4,24,28">
                     <StackPanel x:Name="GeneralPanel" Spacing="6" MaxWidth="760" HorizontalAlignment="Left">
-                        <TextBlock Text="General" Style="{StaticResource PageTitleStyle}" />
+                        <TextBlock x:Uid="General_Title" Style="{StaticResource PageTitleStyle}" />
                         <TextBlock
-                            Text="DimToOff blanks the screen without sending the PC to sleep."
+                            x:Uid="General_Subtitle"
                             Style="{StaticResource PageSubtitleStyle}" />
 
                         <Border
@@ -162,7 +162,7 @@
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
                                     <TextBlock
                                         x:Name="StatusTitle"
-                                        Text="DimToOff is on"
+                                        x:Uid="Status_Title"
                                         FontSize="18"
                                         FontWeight="SemiBold"
                                         Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
@@ -182,12 +182,11 @@
                             </Grid>
                         </Border>
 
-                        <TextBlock Text="Startup and notifications" Style="{StaticResource GroupTitleStyle}" />
+                        <TextBlock x:Uid="Group_StartupNotifications" Style="{StaticResource GroupTitleStyle}" />
 
                         <controls:SettingRow
                             Glyph="&#xE7E8;"
-                            Header="Start with Windows"
-                            Description="Runs DimToOff for the current Windows user at sign-in.">
+                            x:Uid="Row_StartWithWindows">
                             <controls:SettingRow.Action>
                                 <ToggleSwitch
                                     x:Name="StartWithWindowsToggle"
@@ -198,8 +197,7 @@
 
                         <controls:SettingRow
                             Glyph="&#xE7BA;"
-                            Header="Error notifications"
-                            Description="Show a tray notification when blanking or restoring fails.">
+                            x:Uid="Row_ErrorNotifications">
                             <controls:SettingRow.Action>
                                 <ToggleSwitch
                                     x:Name="ErrorNotificationsToggle"
@@ -210,11 +208,10 @@
 
                         <controls:SettingRow
                             Glyph="&#xE895;"
-                            Header="Update notifications"
-                            Description="Check GitHub Releases once a day and notify when a newer version is out.">
+                            x:Uid="Row_UpdateNotifications">
                             <controls:SettingRow.Action>
                                 <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                                    <Button Content="Check now" Click="CheckUpdatesButton_Click" />
+                                    <Button x:Uid="Button_CheckNow" Click="CheckUpdatesButton_Click" />
                                     <ToggleSwitch
                                         x:Name="UpdateNotificationsToggle"
                                         Style="{StaticResource CompactToggleStyle}"
@@ -230,15 +227,14 @@
                         MaxWidth="760"
                         HorizontalAlignment="Left"
                         Visibility="Collapsed">
-                        <TextBlock Text="Screen off" Style="{StaticResource PageTitleStyle}" />
+                        <TextBlock x:Uid="ScreenOff_Title" Style="{StaticResource PageTitleStyle}" />
                         <TextBlock
-                            Text="How the screen goes dark, and what the brightness keys trigger."
+                            x:Uid="ScreenOff_Subtitle"
                             Style="{StaticResource PageSubtitleStyle}" />
 
                         <controls:SettingRow
                             Glyph="&#xE706;"
-                            Header="Blank at minimum brightness"
-                            Description="Turn brightness all the way down to blank the screen, the way a Mac does.">
+                            x:Uid="Row_BrightnessTrigger">
                             <controls:SettingRow.Action>
                                 <ToggleSwitch
                                     x:Name="BrightnessTriggerToggle"
@@ -250,8 +246,7 @@
                         <controls:SettingRow
                             x:Name="OffThresholdRow"
                             Glyph="&#xEC8A;"
-                            Header="Off threshold"
-                            Description="Brightness at or below this value starts blanking.">
+                            x:Uid="Row_OffThreshold">
                             <controls:SettingRow.Action>
                                 <NumberBox
                                     x:Name="OffThresholdBox"
@@ -265,15 +260,14 @@
 
                         <controls:SettingRow
                             Glyph="&#xE7F4;"
-                            Header="Blanking method"
-                            Description="The overlay keeps Windows awake and unlocked. Monitor power asks Windows to cut the panel.">
+                            x:Uid="Row_BlankingMethod">
                             <controls:SettingRow.Action>
                                 <ComboBox
                                     x:Name="DisplayModeCombo"
                                     Style="{StaticResource ChoiceStyle}"
                                     SelectionChanged="Choice_Changed">
-                                    <ComboBoxItem Content="Black overlay" Tag="Blackout" />
-                                    <ComboBoxItem Content="Monitor power off" Tag="MonitorPower" />
+                                    <ComboBoxItem x:Uid="Combo_BlackOverlay" Tag="Blackout" />
+                                    <ComboBoxItem x:Uid="Combo_MonitorPower" Tag="MonitorPower" />
                                 </ComboBox>
                             </controls:SettingRow.Action>
                         </controls:SettingRow>
@@ -283,14 +277,12 @@
                             IsOpen="False"
                             IsClosable="False"
                             Severity="Warning"
-                            Title="Monitor power off behaves differently per laptop"
-                            Message="Some machines route the request into lock, sleep, or Modern Standby, and it can affect every connected display. The black overlay is the safe default." />
+                            x:Uid="Info_MonitorPower" />
 
                         <controls:SettingRow
                             x:Name="FadeRow"
                             Glyph="&#xE81E;"
-                            Header="Fade to black"
-                            Description="Length of the fade into the black overlay.">
+                            x:Uid="Row_FadeToBlack">
                             <controls:SettingRow.Action>
                                 <NumberBox
                                     x:Name="FadeToBlackBox"
@@ -302,12 +294,11 @@
                             </controls:SettingRow.Action>
                         </controls:SettingRow>
 
-                        <TextBlock Text="Screen savers" Style="{StaticResource GroupTitleStyle}" />
+                        <TextBlock x:Uid="Group_ScreenSavers" Style="{StaticResource GroupTitleStyle}" />
 
                         <controls:SettingRow
                             Glyph="&#xE72E;"
-                            Header="Keep screen savers off the black screen"
-                            Description="An OEM burn-in saver that starts behind DimToOff lights the panel back up. This puts the black screen back in front of it.">
+                            x:Uid="Row_ScreenSaverGuard">
                             <controls:SettingRow.Action>
                                 <ToggleSwitch
                                     x:Name="ScreenSaverGuardToggle"
@@ -321,21 +312,19 @@
                             IsOpen="True"
                             IsClosable="False"
                             Severity="Informational"
-                            Title="Your OLED protection is left alone the rest of the time"
-                            Message="On OLED laptops the vendor saver is there for a reason. A screen that DimToOff has blanked is already the best case for the panel, so the saver is only held off then, and only while DimToOff runs." />
+                            x:Uid="Info_ScreenSaverGuard" />
 
                         <controls:SettingRow
                             x:Name="ScreenSaverScopeRow"
                             Glyph="&#xE916;"
-                            Header="Hold savers off"
-                            Description="How much of the session the guard covers.">
+                            x:Uid="Row_ScreenSaverScope">
                             <controls:SettingRow.Action>
                                 <ComboBox
                                     x:Name="ScreenSaverScopeCombo"
                                     Style="{StaticResource ChoiceStyle}"
                                     SelectionChanged="Choice_Changed">
-                                    <ComboBoxItem Content="While the screen is black" Tag="WhileBlanked" />
-                                    <ComboBoxItem Content="The whole time DimToOff runs" Tag="WhileRunning" />
+                                    <ComboBoxItem x:Uid="Combo_ScopeBlanked" Tag="WhileBlanked" />
+                                    <ComboBoxItem x:Uid="Combo_ScopeRunning" Tag="WhileRunning" />
                                 </ComboBox>
                             </controls:SettingRow.Action>
                         </controls:SettingRow>
@@ -343,8 +332,7 @@
                         <controls:SettingRow
                             x:Name="WindowsScreenSaverRow"
                             Glyph="&#xE890;"
-                            Header="Pause the Windows screen saver too"
-                            Description="Switches the Windows screen saver off while the guard is on and turns it back on afterwards.">
+                            x:Uid="Row_WindowsScreenSaver">
                             <controls:SettingRow.Action>
                                 <ToggleSwitch
                                     x:Name="WindowsScreenSaverToggle"
@@ -360,15 +348,14 @@
                         MaxWidth="760"
                         HorizontalAlignment="Left"
                         Visibility="Collapsed">
-                        <TextBlock Text="When you are away" Style="{StaticResource PageTitleStyle}" />
+                        <TextBlock x:Uid="Away_Title" Style="{StaticResource PageTitleStyle}" />
                         <TextBlock
-                            Text="DimToOff can take the screen timeout away from Windows and blank the screen itself."
+                            x:Uid="Away_Subtitle"
                             Style="{StaticResource PageSubtitleStyle}" />
 
                         <controls:SettingRow
                             Glyph="&#xE916;"
-                            Header="Blank the screen when I am away"
-                            Description="Windows stops turning the screen off and stops sleeping on its own. Downloads, playback and background work keep running.">
+                            x:Uid="Row_IdleBlackout">
                             <controls:SettingRow.Action>
                                 <ToggleSwitch
                                     x:Name="IdleBlackoutToggle"
@@ -382,14 +369,12 @@
                             IsOpen="True"
                             IsClosable="False"
                             Severity="Informational"
-                            Title="Your Windows power plan is left alone"
-                            Message="DimToOff holds the screen timeout and sleep off only while it runs. Quitting the app hands both back to Windows immediately." />
+                            x:Uid="Info_IdleTakeover" />
 
                         <controls:SettingRow
                             x:Name="PluggedInRow"
                             Glyph="&#xE83E;"
-                            Header="Plugged in"
-                            Description="Idle time before the screen goes black on AC power.">
+                            x:Uid="Row_PluggedIn">
                             <controls:SettingRow.Action>
                                 <ComboBox
                                     x:Name="PluggedInTimeoutCombo"
@@ -401,8 +386,7 @@
                         <controls:SettingRow
                             x:Name="OnBatteryRow"
                             Glyph="&#xE859;"
-                            Header="On battery"
-                            Description="Idle time before the screen goes black on battery power.">
+                            x:Uid="Row_OnBattery">
                             <controls:SettingRow.Action>
                                 <ComboBox
                                     x:Name="OnBatteryTimeoutCombo"
@@ -411,13 +395,12 @@
                             </controls:SettingRow.Action>
                         </controls:SettingRow>
 
-                        <TextBlock Text="Stand down when" Style="{StaticResource GroupTitleStyle}" />
+                        <TextBlock x:Uid="Group_StandDown" Style="{StaticResource GroupTitleStyle}" />
 
                         <controls:SettingRow
                             x:Name="FullscreenRow"
                             Glyph="&#xE740;"
-                            Header="A fullscreen app is open"
-                            Description="Games, presentations and fullscreen video keep the screen on.">
+                            x:Uid="Row_FullscreenApp">
                             <controls:SettingRow.Action>
                                 <ToggleSwitch
                                     x:Name="SkipFullscreenToggle"
@@ -429,8 +412,7 @@
                         <controls:SettingRow
                             x:Name="AppRequestRow"
                             Glyph="&#xE8B2;"
-                            Header="Another app asks to keep the screen on"
-                            Description="Media players and meeting apps that request display time are honored.">
+                            x:Uid="Row_AppRequests">
                             <controls:SettingRow.Action>
                                 <ToggleSwitch
                                     x:Name="RespectAppRequestsToggle"
@@ -442,8 +424,7 @@
                         <controls:SettingRow
                             x:Name="ExternalMonitorRow"
                             Glyph="&#xE7F4;"
-                            Header="An external monitor is connected"
-                            Description="Leaves the Windows screen timeout alone while docked.">
+                            x:Uid="Row_ExternalMonitor">
                             <controls:SettingRow.Action>
                                 <ToggleSwitch
                                     x:Name="SkipExternalMonitorToggle"
@@ -459,17 +440,16 @@
                         MaxWidth="760"
                         HorizontalAlignment="Left"
                         Visibility="Collapsed">
-                        <TextBlock Text="Advanced" Style="{StaticResource PageTitleStyle}" />
+                        <TextBlock x:Uid="Advanced_Title" Style="{StaticResource PageTitleStyle}" />
                         <TextBlock
-                            Text="Restore behavior and the timings that keep blanking from misfiring."
+                            x:Uid="Advanced_Subtitle"
                             Style="{StaticResource PageSubtitleStyle}" />
 
-                        <TextBlock Text="Brightness" Style="{StaticResource GroupTitleStyle}" />
+                        <TextBlock x:Uid="Group_Brightness" Style="{StaticResource GroupTitleStyle}" />
 
                         <controls:SettingRow
                             Glyph="&#xE706;"
-                            Header="Preserve brightness"
-                            Description="Put brightness back when Windows or an OEM utility changes it after a power mode switch.">
+                            x:Uid="Row_PreserveBrightness">
                             <controls:SettingRow.Action>
                                 <ToggleSwitch
                                     x:Name="PreserveBrightnessToggle"
@@ -479,8 +459,7 @@
                         </controls:SettingRow>
 
                         <controls:SettingRow
-                            Header="Minimum restore brightness"
-                            Description="Waking never restores a level below this.">
+                            x:Uid="Row_MinimumRestore">
                             <controls:SettingRow.Action>
                                 <NumberBox
                                     x:Name="MinimumRestoreBox"
@@ -493,8 +472,7 @@
                         </controls:SettingRow>
 
                         <controls:SettingRow
-                            Header="Default restore brightness"
-                            Description="Used until DimToOff has learned a stable brightness.">
+                            x:Uid="Row_DefaultRestore">
                             <controls:SettingRow.Action>
                                 <NumberBox
                                     x:Name="DefaultRestoreBox"
@@ -506,11 +484,10 @@
                             </controls:SettingRow.Action>
                         </controls:SettingRow>
 
-                        <TextBlock Text="Timing" Style="{StaticResource GroupTitleStyle}" />
+                        <TextBlock x:Uid="Group_Timing" Style="{StaticResource GroupTitleStyle}" />
 
                         <controls:SettingRow
-                            Header="Debounce"
-                            Description="Wait after the brightness reaches the threshold before blanking.">
+                            x:Uid="Row_Debounce">
                             <controls:SettingRow.Action>
                                 <NumberBox
                                     x:Name="DebounceBox"
@@ -523,8 +500,7 @@
                         </controls:SettingRow>
 
                         <controls:SettingRow
-                            Header="Cooldown"
-                            Description="Blocks an immediate second blanking right after waking.">
+                            x:Uid="Row_Cooldown">
                             <controls:SettingRow.Action>
                                 <NumberBox
                                     x:Name="CooldownBox"
@@ -537,8 +513,7 @@
                         </controls:SettingRow>
 
                         <controls:SettingRow
-                            Header="Ignore input after blanking"
-                            Description="Filters touchpad and mouse noise in the moment after the screen goes black.">
+                            x:Uid="Row_IgnoreInput">
                             <controls:SettingRow.Action>
                                 <NumberBox
                                     x:Name="IgnoreInputBox"
@@ -551,8 +526,7 @@
                         </controls:SettingRow>
 
                         <controls:SettingRow
-                            Header="Brightness save delay"
-                            Description="How long a brightness level has to hold still before it is remembered.">
+                            x:Uid="Row_BrightnessSaveDelay">
                             <controls:SettingRow.Action>
                                 <NumberBox
                                     x:Name="BrightnessStableBox"
@@ -564,14 +538,13 @@
                             </controls:SettingRow.Action>
                         </controls:SettingRow>
 
-                        <TextBlock Text="Settings file" Style="{StaticResource GroupTitleStyle}" />
+                        <TextBlock x:Uid="Group_SettingsFile" Style="{StaticResource GroupTitleStyle}" />
 
                         <controls:SettingRow
                             Glyph="&#xE7A7;"
-                            Header="Start over"
-                            Description="Puts every setting on this page back to its default value.">
+                            x:Uid="Row_StartOver">
                             <controls:SettingRow.Action>
-                                <Button Content="Reset to defaults" Click="ResetButton_Click" />
+                                <Button x:Uid="Button_ResetDefaults" Click="ResetButton_Click" />
                             </controls:SettingRow.Action>
                         </controls:SettingRow>
 
@@ -610,7 +583,7 @@
                 <Button Grid.Column="1" Click="LogsButton_Click">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon Glyph="&#xE838;" FontSize="14" />
-                        <TextBlock Text="Logs" />
+                        <TextBlock x:Uid="Button_Logs_Text" />
                     </StackPanel>
                 </Button>
 
@@ -630,7 +603,7 @@
                         Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
                     <TextBlock
                         x:Name="SaveStatusText"
-                        Text="Saved"
+                        x:Uid="SaveStatus_Text"
                         FontSize="13"
                         VerticalAlignment="Center"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
@@ -638,7 +611,7 @@
 
                 <Button
                     Grid.Column="3"
-                    Content="Close"
+                    x:Uid="Button_Close"
                     Style="{StaticResource AccentButtonStyle}"
                     Click="CloseButton_Click" />
             </Grid>

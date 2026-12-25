@@ -89,7 +89,7 @@ public sealed partial class TrayMenuWindow : Window
 
         var label = new TextBlock
         {
-            Text = seconds <= 0 ? "Never" : FormatDuration(seconds),
+            Text = seconds <= 0 ? Loc.T("Never", "从不") : FormatDuration(seconds),
             VerticalAlignment = VerticalAlignment.Center
         };
         Grid.SetColumn(label, 1);
@@ -246,8 +246,10 @@ public sealed partial class TrayMenuWindow : Window
         bool onBattery = PowerSource.IsOnBattery();
 
         TimeoutButton.IsEnabled = settings.Enabled && settings.IdleBlackoutEnabled;
-        TimeoutValueText.Text = current <= 0 ? "Never" : FormatDuration(current);
-        TimeoutPageSubtitle.Text = onBattery ? "On battery" : "Plugged in";
+        TimeoutValueText.Text = current <= 0 ? Loc.T("Never", "从不") : FormatDuration(current);
+        TimeoutPageSubtitle.Text = onBattery
+            ? Loc.T("On battery", "使用电池")
+            : Loc.T("Plugged in", "接通电源");
 
         foreach (Button choice in TimeoutChoiceList.Children.OfType<Button>())
         {
@@ -263,7 +265,7 @@ public sealed partial class TrayMenuWindow : Window
     {
         if (!settings.Enabled)
         {
-            return "Paused";
+            return Loc.T("Paused", "已暂停");
         }
 
         int timeoutSeconds = PowerSource.IsOnBattery()
@@ -273,29 +275,38 @@ public sealed partial class TrayMenuWindow : Window
         if (!settings.IdleBlackoutEnabled || timeoutSeconds <= 0)
         {
             return settings.BrightnessBlackoutEnabled
-                ? "Blanks at minimum brightness"
-                : "No blanking trigger is on";
+                ? Loc.T("Blanks at minimum brightness", "亮度最低时黑屏")
+                : Loc.T("No blanking trigger is on", "未启用黑屏触发");
         }
 
-        return $"Screen off after {FormatDuration(timeoutSeconds)} idle";
+        return Loc.F(
+            "Screen off after {0} idle",
+            "闲置 {0}后黑屏",
+            FormatDuration(timeoutSeconds));
     }
 
     private static string FormatDuration(int seconds)
     {
         if (seconds < 60)
         {
-            return $"{seconds} seconds";
+            return Loc.F("{0} seconds", "{0} 秒", seconds);
         }
 
         int minutes = seconds / 60;
         if (minutes < 60)
         {
-            return minutes == 1 ? "1 minute" : $"{minutes} minutes";
+            return minutes == 1
+                ? Loc.T("1 minute", "1 分钟")
+                : Loc.F("{0} minutes", "{0} 分钟", minutes);
         }
 
         int hours = minutes / 60;
         int remainingMinutes = minutes % 60;
-        string hourText = hours == 1 ? "1 hour" : $"{hours} hours";
-        return remainingMinutes == 0 ? hourText : $"{hourText} {remainingMinutes} min";
+        string hourText = hours == 1
+            ? Loc.T("1 hour", "1 小时")
+            : Loc.F("{0} hours", "{0} 小时", hours);
+        return remainingMinutes == 0
+            ? hourText
+            : Loc.F("{0} {1} min", "{0} {1} 分钟", hourText, remainingMinutes);
     }
 }

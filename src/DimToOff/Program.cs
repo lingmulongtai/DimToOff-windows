@@ -1,4 +1,5 @@
 using System.Windows.Forms;
+using DimToOff.Localization;
 using DimToOff.Services;
 
 namespace DimToOff;
@@ -11,7 +12,11 @@ internal static class Program
         using var mutex = new Mutex(true, "DimToOff.SingleInstance", out bool createdNew);
         if (!createdNew)
         {
-            MessageBox.Show("DimToOff is already running.", "DimToOff", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(
+                Loc.T("DimToOff is already running.", "DimToOff 已在运行。"),
+                "DimToOff",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
             return;
         }
 

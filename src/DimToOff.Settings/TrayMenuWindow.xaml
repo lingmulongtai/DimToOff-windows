@@ -95,7 +95,7 @@
                             FontSize="13"
                             VerticalAlignment="Center"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <TextBlock Grid.Column="1" Text="DimToOff enabled" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" x:Uid="Menu_Enabled" VerticalAlignment="Center" />
                     </Grid>
                 </Button>
 
@@ -111,7 +111,7 @@
                             FontSize="13"
                             VerticalAlignment="Center"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <TextBlock Grid.Column="1" Text="Blank when I am away" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" x:Uid="Menu_IdleBlackout" VerticalAlignment="Center" />
                     </Grid>
                 </Button>
 
@@ -127,7 +127,7 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE916;" Style="{StaticResource MenuIconStyle}" />
-                        <TextBlock Grid.Column="1" Text="Blank after" VerticalAlignment="Center" />
+                        <TextBlock x:Uid="Menu_BlankAfter" Grid.Column="1" VerticalAlignment="Center" />
                         <TextBlock
                             x:Name="TimeoutValueText"
                             Grid.Column="2"
@@ -151,7 +151,7 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE706;" Style="{StaticResource MenuIconStyle}" />
-                        <TextBlock Grid.Column="1" Text="Blank screen now" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" x:Uid="Menu_BlankNow" VerticalAlignment="Center" />
                     </Grid>
                 </Button>
 
@@ -162,7 +162,7 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE72C;" Style="{StaticResource MenuIconStyle}" />
-                        <TextBlock Grid.Column="1" Text="Restore brightness" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" x:Uid="Menu_RestoreBrightness" VerticalAlignment="Center" />
                     </Grid>
                 </Button>
 
@@ -173,7 +173,7 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE713;" Style="{StaticResource MenuIconStyle}" />
-                        <TextBlock Grid.Column="1" Text="Settings" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" x:Uid="Menu_Settings" VerticalAlignment="Center" />
                     </Grid>
                 </Button>
 
@@ -191,7 +191,7 @@
                             FontSize="13"
                             VerticalAlignment="Center"
                             Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                        <TextBlock Grid.Column="1" Text="Open at boot" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" x:Uid="Menu_OpenAtBoot" VerticalAlignment="Center" />
                     </Grid>
                 </Button>
 
@@ -202,7 +202,7 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE946;" Style="{StaticResource MenuIconStyle}" />
-                        <TextBlock Grid.Column="1" Text="About" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" x:Uid="Menu_About" VerticalAlignment="Center" />
                     </Grid>
                 </Button>
 
@@ -215,7 +215,7 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <FontIcon Glyph="&#xE7E8;" Style="{StaticResource MenuIconStyle}" />
-                        <TextBlock Grid.Column="1" Text="Exit DimToOff" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" x:Uid="Menu_Exit" VerticalAlignment="Center" />
                     </Grid>
                 </Button>
             </StackPanel>
@@ -233,7 +233,7 @@
                         <FontIcon Glyph="&#xE72B;" Style="{StaticResource MenuIconStyle}" />
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
                             <TextBlock
-                                Text="Blank after"
+                                x:Uid="TimeoutPage_Title"
                                 FontSize="14"
                                 FontWeight="SemiBold"
                                 Foreground="{ThemeResource TextFillColorPrimaryBrush}" />

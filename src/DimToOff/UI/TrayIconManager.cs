@@ -1,6 +1,7 @@
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
+using DimToOff.Localization;
 using DimToOff.Models;
 using DimToOff.Native;
 using DimToOff.Services;
@@ -62,9 +63,12 @@ internal sealed class TrayIconManager : IDisposable
     public void ShowUpdateAvailable(AvailableUpdate update)
     {
         string installerHint = update.HasInstaller
-            ? "Click to open the release page and download the installer."
-            : "Click to open the release page.";
-        ShowInformation("DimToOff update available", $"{update.TagName} is available. {installerHint}", update.ReleaseUrl);
+            ? Loc.T("Click to open the release page and download the installer.", "点击打开发布页并下载安装程序。")
+            : Loc.T("Click to open the release page.", "点击打开发布页。");
+        ShowInformation(
+            Loc.T("DimToOff update available", "DimToOff 有新版本"),
+            Loc.F("{0} is available. {1}", "发现新版本 {0}。{1}", update.TagName, installerHint),
+            update.ReleaseUrl);
     }
 
     /// <summary>Keeps the tray icon and its tooltip in step with the current settings.</summary>
@@ -78,12 +82,12 @@ internal sealed class TrayIconManager : IDisposable
     {
         if (!settings.Enabled)
         {
-            return "DimToOff - paused";
+            return Loc.T("DimToOff - paused", "DimToOff - 已暂停");
         }
 
         if (!settings.IdleBlackoutEnabled)
         {
-            return "DimToOff - blanks at minimum brightness";
+            return Loc.T("DimToOff - blanks at minimum brightness", "DimToOff - 亮度最低时黑屏");
         }
 
         bool onBattery = SystemInformation.PowerStatus.PowerLineStatus == PowerLineStatus.Offline;
@@ -93,28 +97,33 @@ internal sealed class TrayIconManager : IDisposable
 
         if (timeoutSeconds <= 0)
         {
-            return "DimToOff - blanks at minimum brightness";
+            return Loc.T("DimToOff - blanks at minimum brightness", "DimToOff - 亮度最低时黑屏");
         }
 
-        return $"DimToOff - screen off after {FormatTimeout(timeoutSeconds)} idle";
+        return Loc.F(
+            "DimToOff - screen off after {0} idle",
+            "DimToOff - 闲置 {0}后黑屏",
+            FormatTimeout(timeoutSeconds));
     }
 
     private static string FormatTimeout(int seconds)
     {
         if (seconds < 60)
         {
-            return $"{seconds} sec";
+            return Loc.F("{0} sec", "{0} 秒", seconds);
         }
 
         int minutes = seconds / 60;
         if (minutes < 60)
         {
-            return $"{minutes} min";
+            return Loc.F("{0} min", "{0} 分钟", minutes);
         }
 
         int hours = minutes / 60;
         int remainingMinutes = minutes % 60;
-        return remainingMinutes == 0 ? $"{hours} hr" : $"{hours} hr {remainingMinutes} min";
+        return remainingMinutes == 0
+            ? Loc.F("{0} hr", "{0} 小时", hours)
+            : Loc.F("{0} hr {1} min", "{0} 小时 {1} 分钟", hours, remainingMinutes);
     }
 
     private void OnMouseUp(object? sender, MouseEventArgs e)

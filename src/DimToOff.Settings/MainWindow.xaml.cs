@@ -40,7 +40,7 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
 
-        Title = "DimToOff Settings";
+        Title = Loc.T("DimToOff Settings", "DimToOff 设置");
         commandClient = new TrayCommandClient(options.PipeName);
         mainExecutablePath = options.MainExecutablePath;
         settings = settingsStore.Load();
@@ -77,7 +77,7 @@ public sealed partial class MainWindow : Window
         IntPtr windowHandle = WindowNative.GetWindowHandle(this);
         WindowId windowId = Win32Interop.GetWindowIdFromWindow(windowHandle);
         AppWindow appWindow = AppWindow.GetFromWindowId(windowId);
-        appWindow.Title = "DimToOff Settings";
+        appWindow.Title = Loc.T("DimToOff Settings", "DimToOff 设置");
         NativeWindow.ResizeForDips(windowHandle, appWindow, WindowWidthDips, WindowHeightDips);
 
         if (appWindow.Presenter is OverlappedPresenter presenter)
@@ -124,7 +124,7 @@ public sealed partial class MainWindow : Window
     private static ComboBoxItem CreateTimeoutItem(int seconds) =>
         new()
         {
-            Content = seconds <= 0 ? "Never" : FormatDuration(seconds),
+            Content = seconds <= 0 ? Loc.T("Never", "从不") : FormatDuration(seconds),
             Tag = seconds
         };
 
@@ -132,19 +132,25 @@ public sealed partial class MainWindow : Window
     {
         if (seconds < 60)
         {
-            return $"{seconds} seconds";
+            return Loc.F("{0} seconds", "{0} 秒", seconds);
         }
 
         int minutes = seconds / 60;
         if (minutes < 60)
         {
-            return minutes == 1 ? "1 minute" : $"{minutes} minutes";
+            return minutes == 1
+                ? Loc.T("1 minute", "1 分钟")
+                : Loc.F("{0} minutes", "{0} 分钟", minutes);
         }
 
         int hours = minutes / 60;
         int remainingMinutes = minutes % 60;
-        string hourText = hours == 1 ? "1 hour" : $"{hours} hours";
-        return remainingMinutes == 0 ? hourText : $"{hourText} {remainingMinutes} min";
+        string hourText = hours == 1
+            ? Loc.T("1 hour", "1 小时")
+            : Loc.F("{0} hours", "{0} 小时", hours);
+        return remainingMinutes == 0
+            ? hourText
+            : Loc.F("{0} {1} min", "{0} {1} 分钟", hourText, remainingMinutes);
     }
 
     private void ApplySettingsToControls()
@@ -178,7 +184,7 @@ public sealed partial class MainWindow : Window
         MinimumRestoreBox.Value = settings.MinimumRestoreBrightness;
         DefaultRestoreBox.Value = settings.DefaultRestoreBrightness;
 
-        SettingsPathText.Text = $"Stored in {settingsStore.SettingsFilePath}";
+        SettingsPathText.Text = Loc.F("Stored in {0}", "保存在 {0}", settingsStore.SettingsFilePath);
 
         isLoading = false;
         UpdateDependentState();
@@ -253,12 +259,12 @@ public sealed partial class MainWindow : Window
             settings = updated;
             hasPendingSave = false;
             _ = commandClient.SendAsync("reload-settings");
-            ShowSaveStatus("Saved", success: true);
+            ShowSaveStatus(Loc.T("Saved", "已保存"), success: true);
         }
         catch (Exception ex)
         {
             hasPendingSave = false;
-            ShowSaveStatus($"Could not save: {ex.Message}", success: false);
+            ShowSaveStatus(Loc.F("Could not save: {0}", "保存失败：{0}", ex.Message), success: false);
         }
     }
 
@@ -292,7 +298,9 @@ public sealed partial class MainWindow : Window
     private void UpdateStatusCard()
     {
         bool enabled = EnabledToggle.IsOn;
-        StatusTitle.Text = enabled ? "DimToOff is on" : "DimToOff is paused";
+        StatusTitle.Text = enabled
+            ? Loc.T("DimToOff is on", "DimToOff 已启用")
+            : Loc.T("DimToOff is paused", "DimToOff 已暂停");
         StatusIcon.Glyph = enabled ? "" : "";
         StatusBadge.Opacity = enabled ? 1 : 0.4;
         StatusSummary.Text = BuildStatusSummary(enabled);
@@ -302,7 +310,9 @@ public sealed partial class MainWindow : Window
     {
         if (!enabled)
         {
-            return "Windows keeps its own screen timeout and sleep settings.";
+            return Loc.T(
+                "Windows keeps its own screen timeout and sleep settings.",
+                "保持 Windows 自己的息屏和睡眠设置。");
         }
 
         var parts = new List<string>();
@@ -312,24 +322,49 @@ public sealed partial class MainWindow : Window
             int pluggedIn = GetTimeoutValue(PluggedInTimeoutCombo, settings.IdleTimeoutPluggedInSeconds);
             int onBattery = GetTimeoutValue(OnBatteryTimeoutCombo, settings.IdleTimeoutOnBatterySeconds);
 
+            if (pluggedIn > 0 && onBattery > 0)
+            {
+                parts.Add(Loc.F(
+                    "Screen off after {0} plugged in, {1} on battery.",
+                    "接通电源后 {0}黑屏；使用电池后 {1}黑屏。",
+                    FormatDuration(pluggedIn),
+                    FormatDuration(onBattery)));
+            }
+            else if (pluggedIn > 0)
+            {
+                parts.Add(Loc.F(
+                    "Screen off after {0} plugged in.",
+                    "接通电源后 {0}黑屏。",
+                    FormatDuration(pluggedIn)));
+            }
+            else if (onBattery > 0)
+            {
+                parts.Add(Loc.F(
+                    "Screen off after {0} on battery.",
+                    "使用电池后 {0}黑屏。",
+                    FormatDuration(onBattery)));
+            }
+
             if (pluggedIn > 0 || onBattery > 0)
             {
-                string pluggedInText = pluggedIn > 0 ? FormatDuration(pluggedIn) : "never";
-                string onBatteryText = onBattery > 0 ? FormatDuration(onBattery) : "never";
-                parts.Add($"Screen off after {pluggedInText} plugged in, {onBatteryText} on battery.");
-                parts.Add("Windows will not sleep or blank the screen on its own.");
+                parts.Add(Loc.T(
+                    "Windows will not sleep or blank the screen on its own.",
+                    "Windows 不会自行睡眠或黑屏。"));
             }
         }
 
         if (BrightnessTriggerToggle.IsOn)
         {
             int threshold = NumberValue(OffThresholdBox, settings.OffThreshold);
-            parts.Add($"Brightness at or below {threshold}% also blanks the screen.");
+            parts.Add(Loc.F(
+                "Brightness at or below {0}% also blanks the screen.",
+                "亮度降到 {0}% 及以下时也会黑屏。",
+                threshold));
         }
 
         return parts.Count == 0
-            ? "No blanking trigger is turned on yet."
-            : string.Join(" ", parts);
+            ? Loc.T("No blanking trigger is turned on yet.", "尚未启用任何黑屏触发条件。")
+            : string.Join(Loc.SentenceSeparator, parts);
     }
 
     private void ShowSaveStatus(string message, bool success)
@@ -431,11 +466,11 @@ public sealed partial class MainWindow : Window
 
             await Task.Delay(100);
             await commandClient.SendAsync("check-updates");
-            ShowSaveStatus("Checking for updates", success: true);
+            ShowSaveStatus(Loc.T("Checking for updates", "正在检查更新"), success: true);
         }
         catch (Exception ex)
         {
-            ShowSaveStatus($"Could not check updates: {ex.Message}", success: false);
+            ShowSaveStatus(Loc.F("Could not check updates: {0}", "检查更新失败：{0}", ex.Message), success: false);
         }
     }
 

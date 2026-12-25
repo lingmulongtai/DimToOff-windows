@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Drawing;
 using System.Windows.Forms;
+using DimToOff.Localization;
 using DimToOff.Models;
 using DimToOff.Native;
 using DimToOff.Services;
@@ -224,7 +225,11 @@ internal sealed class DimToOffApplicationContext : ApplicationContext
         string? settingsAppPath = ResolveSettingsAppPath();
         if (settingsAppPath is null)
         {
-            trayIconManager.ShowError("DimToOff", "The WinUI settings app could not be found. Build or publish the full solution.");
+            trayIconManager.ShowError(
+                "DimToOff",
+                Loc.T(
+                    "The WinUI settings app could not be found. Build or publish the full solution.",
+                    "找不到 WinUI 设置程序，请构建或发布完整解决方案。"));
             return;
         }
 
@@ -261,7 +266,11 @@ internal sealed class DimToOffApplicationContext : ApplicationContext
         catch (Exception ex)
         {
             log.Error("Failed to launch WinUI surface", ex);
-            trayIconManager.ShowError("DimToOff", "Failed to open the WinUI interface. See the log for details.");
+            trayIconManager.ShowError(
+                "DimToOff",
+                Loc.T(
+                    "Failed to open the WinUI interface. See the log for details.",
+                    "无法打开 WinUI 界面，请查看日志了解详情。"));
         }
     }
 
@@ -636,15 +645,15 @@ internal sealed class DimToOffApplicationContext : ApplicationContext
         else if (manual && result.Status == UpdateCheckStatus.NoUpdate)
         {
             QueueToUiThread(() => trayIconManager.ShowInformation(
-                "DimToOff is up to date",
-                $"Current version: {UpdateCheckService.GetCurrentVersionText()}"));
+                Loc.T("DimToOff is up to date", "DimToOff 已是最新版本"),
+                Loc.F("Current version: {0}", "当前版本：{0}", UpdateCheckService.GetCurrentVersionText())));
             log.Info($"Update check completed: current version {UpdateCheckService.GetCurrentVersionText()} is up to date");
         }
         else if (manual && result.Status == UpdateCheckStatus.Failed)
         {
             QueueToUiThread(() => trayIconManager.ShowError(
-                "DimToOff update check failed",
-                result.ErrorMessage ?? "Could not check GitHub Releases.",
+                Loc.T("DimToOff update check failed", "DimToOff 检查更新失败"),
+                result.ErrorMessage ?? Loc.T("Could not check GitHub Releases.", "无法检查 GitHub Releases。"),
                 force: true));
         }
 
@@ -1084,7 +1093,11 @@ internal sealed class DimToOffApplicationContext : ApplicationContext
             blackoutService.Hide();
             idleWatchService.SetWakeWatchEnabled(false);
             UpdateKeepAliveMode();
-            trayIconManager.ShowError("DimToOff", "Failed to restore brightness. See the log for details.");
+            trayIconManager.ShowError(
+                "DimToOff",
+                Loc.T(
+                    "Failed to restore brightness. See the log for details.",
+                    "恢复亮度失败，请查看日志了解详情。"));
 
             lock (stateLock)
             {
